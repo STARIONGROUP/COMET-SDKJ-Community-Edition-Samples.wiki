@@ -44,9 +44,108 @@ If you want to uninstall - just undo the above steps.
 
 **Note:** You can also point JAVA_HOME to the folder of your JDK installations and then set the PATH variable to %JAVA_HOME%\bin. So when you want to change the JDK you change only the JAVA_HOME variable and leave PATH as it is.
 
+### Linux
+#### Zip archived build (hard way)
+1. Download the latest JDK from the official site. **NOTE:** Please specify your exact jdk version in the following instruction. Version 11 is used as an example.
+2. Open the terminal and enter the following command:
+
+       sudo mkdir /usr/lib/jvm
+
+If the /usr/lib/jvm folder does not exist, this command will create the directory. If you already have this folder, you can ignore this step and move to the next step.
+3. Enter the following command to change the directory:
+
+       cd /usr/lib/jvm
+
+4. Extract the `<jdk>.tar.gz` file in that directory using this command:
+
+       sudo tar -xvzf ~/Downloads/<jdk>.tar.gz
+
+According to this command, the JDK filename is `<jdk>.tar.gz` and which is located in the ~/Downloads folder. If your downloaded file is in any other location, change the command according to your path.
+
+5. Enter the following command to open the environment variables file:
+
+       sudo nano /etc/environment
+
+According to your personal preference, you can choose any text editors instead of nano.
+
+6. In the opened file, add the following bin folder to the existing PATH variable:
+
+       /usr/lib/jvm/jdk-11/bin
+
+The PATH variables must be separated by semicolon.
+
+Add the following environment variables at the end of the file:
+
+       JAVA_HOME="/usr/lib/jvm/jdk-11"
+
+The environment file before the modification:
+
+       PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games"
+
+The environment file after the modification:
+
+       PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/usr/lib/jvm/jdk-11/bin"
+       JAVA_HOME="/usr/lib/jvm/jdk-11"
+
+Save the changes and close nano.
+
+7. Enter the following commands to inform the Ubuntu about the Java's location. Depending on your JDK version, the paths can be different:
+
+       sudo update-alternatives --install "/usr/bin/java" "java" "/usr/lib/jvm/jdk-11/bin/java" 0
+       sudo update-alternatives --install "/usr/bin/javac" "javac" "/usr/lib/jvm/jdk-11/bin/javac" 0
+       sudo update-alternatives --set java /usr/lib/jvm/jdk-11/bin/java
+       sudo update-alternatives --set javac /usr/lib/jvm/jdk-11/bin/javac
+
+8. To verify the setup enter the following commands and make sure that they print the location of java and javac as you have provided in the previous step:
+
+       update-alternatives --list java
+       update-alternatives --list javac
+
+9. Restart the computer (or just log-out and login) and open the terminal again.
+
+10. Enter the following command:
+
+        java -version
+
+If you get the installed Java version as the output, you have successfully installed the Oracle JDK in your system.
+
+#### From a repository (easy way)
+Some distributions of Linux might have much easier way to install JDK through a repository. Please look for it by yourself for your preferable distribution. One of the ways is to use a prepared script that is able to perform all manual operations for you. Please take a look for [this](https://github.com/jhenriquez418/linux-java-jdk-installer).
+
+### MacOS
+#### Installer
+Just double click on the installer and follow the process. Once the installation process is finished check the result by executing the command `java -version` in Terminal and if the process was successful then you should observe something like this:
+
+    openjdk version "11.0.4" 2019-07-16
+    OpenJDK Runtime Environment AdoptOpenJDK (build 11.0.4+11)
+    OpenJDK 64-Bit Server VM AdoptOpenJDK (build 11.0.4+11, mixed mode)
+
+Congratulations! You have Java installed.
+
+#### Zip archived build
+Extract the archive by double clicking on the file or, assuming it is in your Downloads folder, write this in your Terminal:
+
+       cd ~/Downloads
+       tar xf <jdk>.tar.gz
+
+**NOTE:** Please specify your exact jdk version in the following instruction. Version 11 is used as an example. Next step, is to move the extracted folder to a place where macOS searches for Java JDK:
+
+      sudo mv <jdk>.jdk /Library/Java/JavaVirtualMachines/
+
+Now, check if you’ve successfully installed the JDK with:
+
+       java -version
+
+You should observe something like this:
+
+    openjdk version "11.0.4" 2019-07-16
+    OpenJDK Runtime Environment AdoptOpenJDK (build 11.0.4+11)
+    OpenJDK 64-Bit Server VM AdoptOpenJDK (build 11.0.4+11, mixed mode)
+
+Congratulations! You have Java installed.
+
 ### Running sample application
-#### Windows
-Open up the Command Prompt and execute the command:
+Open up the Command Prompt/Terminal and execute the command:
 
     java -jar <path_to_the_jar_file>
 
